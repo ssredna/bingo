@@ -7,10 +7,12 @@ export type BingoBoard = {
 };
 
 export function parseStatements(input: string): string[] {
-	return input
+	const statements = input
 		.split(/\r?\n/)
 		.map((line) => line.trim())
 		.filter(Boolean);
+
+	return [...new Set(statements)];
 }
 
 export function generateBoards(statements: string[], boardCount: number): BingoBoard[] {

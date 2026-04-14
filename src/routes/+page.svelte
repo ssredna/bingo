@@ -138,9 +138,9 @@ Never misses a birthday`;
 							<p class="board-note">Mark every square that matches a person in the room.</p>
 						</header>
 
-						<div class="board-grid" role="grid" aria-label={`Bingo board ${index + 1}`}>
+						<div class="board-grid">
 							{#each board.cells as cell, cellIndex (`${board.id}-${cellIndex}`)}
-								<div class="board-cell" role="gridcell">
+								<div class="board-cell">
 									<span>{cell}</span>
 								</div>
 							{/each}
