@@ -1,31 +1,31 @@
 <script lang="ts">
 	import { CELLS_PER_BOARD, generateBoards, parseStatements, type BingoBoard } from '$lib/bingo';
 
-	const starterStatements = `Has climbed a mountain
-Speaks more than two languages
-Loves karaoke
-Has run a marathon
-Makes excellent coffee
-Has lived abroad
-Can solve a Rubik's cube
-Is always early
-Has a hidden talent
-Knows sign language
-Can play an instrument
-Prefers tea over coffee
-Has gone skydiving
-Is great at public speaking
-Has met a celebrity
-Loves board games
-Can cook without a recipe
-Always has a book nearby
-Has a surprising hobby
-Enjoys cold swims
-Can name every planet
-Has won a competition
-Remembers song lyrics instantly
-Has built something from scratch
-Never misses a birthday`;
+	const starterStatements = `Har besteget et fjell
+Snakker mer enn to språk
+Elsker karaoke
+Har løpt maraton
+Lager fantastisk kaffe
+Har bodd i utlandet
+Kan løse en Rubiks kube
+Er alltid tidlig ute
+Har et skjult talent
+Kan tegnspråk
+Kan spille et instrument
+Foretrekker te fremfor kaffe
+Har hoppet i fallskjerm
+Er god til å snakke foran folk
+Har møtt en kjendis
+Elsker brettspill
+Kan lage mat uten oppskrift
+Har alltid en bok i nærheten
+Har en overraskende hobby
+Liker kalde bad
+Kan navnet på alle planetene
+Har vunnet en konkurranse
+Husker sangtekster med en gang
+Har bygget noe fra bunnen av
+Glemmer aldri en bursdag`;
 
 	let statementsInput = $state(starterStatements);
 	let boardCount = $state(4);
@@ -36,10 +36,10 @@ Never misses a birthday`;
 	let canGenerate = $derived(statementCount > 0 && boardCount > 0);
 	let fillMessage = $derived(
 		statementCount === 0
-			? 'Add at least one statement to generate boards.'
+			? 'Legg til minst én påstand for å lage brett.'
 			: statementCount >= CELLS_PER_BOARD
-				? `Each board will use ${CELLS_PER_BOARD} unique statements.`
-				: `You have ${statementCount} unique statements, so some tiles will repeat to fill ${CELLS_PER_BOARD} spaces.`
+				? `Hvert brett bruker ${CELLS_PER_BOARD} unike påstander.`
+				: `Du har ${statementCount} unike påstander, så noen ruter gjentas for å fylle ${CELLS_PER_BOARD} plasser.`
 	);
 
 	function boardRows(cells: string[]) {
@@ -60,7 +60,11 @@ Never misses a birthday`;
 </script>
 
 <svelte:head>
-	<title>Bingo Board Builder</title>
+	<title>Bingobrett-generator</title>
+	<meta
+		name="description"
+		content="Lag og skriv ut bingobrett med egne påstander for personbingo, isbrytere og aktiviteter."
+	/>
 </svelte:head>
 
 <svelte:window
@@ -73,11 +77,11 @@ Never misses a birthday`;
 <div class="page-shell">
 	<section class="hero-panel no-print">
 		<div class="hero-copy">
-			<p class="eyebrow">Bingo Board Builder</p>
-			<h1>Paste your prompts, set a quantity, and print polished 5x5 boards.</h1>
+			<p class="eyebrow">Bingobrett-generator</p>
+			<h1>Lim inn påstandene dine, velg antall, og skriv ut ferdige 5x5-brett.</h1>
 			<p class="intro">
-				Perfect for people bingo, team icebreakers, classroom activities, or any set of short
-				statements you want shuffled into fresh boards.
+				Perfekt for personbingo, isbrytere i team, aktiviteter i klasserommet eller andre korte
+				påstander du vil stokke om til nye brett.
 			</p>
 		</div>
 
@@ -89,32 +93,32 @@ Never misses a birthday`;
 			}}
 		>
 			<label class="field field-large">
-				<span>Statements</span>
-				<textarea bind:value={statementsInput} rows="16" placeholder="One statement per line"
+				<span>Påstander</span>
+				<textarea bind:value={statementsInput} rows="16" placeholder="Én påstand per linje"
 				></textarea>
 			</label>
 
 			<div class="control-row">
 				<label class="field field-compact">
-					<span>Number of boards</span>
+					<span>Antall brett</span>
 					<input bind:value={boardCount} type="number" min="1" max="100" />
 				</label>
 
 				<div class="actions">
-					<button class="primary" type="submit" disabled={!canGenerate}>Generate</button>
+					<button class="primary" type="submit" disabled={!canGenerate}>Lag brett</button>
 					<button
 						class="secondary"
 						type="button"
 						onclick={handlePrint}
 						disabled={boards.length === 0}
 					>
-						Print boards
+						Skriv ut brett
 					</button>
 				</div>
 			</div>
 
 			<div class="stats" aria-live="polite">
-				<p><strong>{statementCount}</strong> statements ready</p>
+				<p><strong>{statementCount}</strong> påstander klare</p>
 				<p>{fillMessage}</p>
 			</div>
 		</form>
@@ -123,8 +127,8 @@ Never misses a birthday`;
 	<section class="boards-panel">
 		{#if boards.length > 0}
 			<div class="boards-summary no-print">
-				<p>Generated {boards.length} board{boards.length === 1 ? '' : 's'}.</p>
-				<p>Use your browser print dialog to save as PDF or print directly.</p>
+				<p>Genererte {boards.length} brett.</p>
+				<p>Bruk utskriftsdialogen i nettleseren for å lagre som PDF eller skrive ut direkte.</p>
 			</div>
 
 			<div class="board-list no-print">
@@ -132,10 +136,10 @@ Never misses a birthday`;
 					<article class="board-page">
 						<header class="board-header">
 							<div>
-								<p class="board-kicker">Board {index + 1}</p>
-								<h2>People Bingo</h2>
+								<p class="board-kicker">Brett {index + 1}</p>
+								<h2>Personbingo</h2>
 							</div>
-							<p class="board-note">Mark every square that matches a person in the room.</p>
+							<p class="board-note">Kryss av hver rute som passer til en person i rommet.</p>
 						</header>
 
 						<div class="board-grid">
@@ -154,13 +158,16 @@ Never misses a birthday`;
 					<article class="print-board-page">
 						<header class="print-board-header">
 							<div>
-								<p class="board-kicker">Board {index + 1}</p>
-								<h2>People Bingo</h2>
+								<p class="board-kicker">Brett {index + 1}</p>
+								<h2>Personbingo</h2>
 							</div>
-							<p class="board-note">Mark every square that matches a person in the room.</p>
+							<p class="board-note">Kryss av hver rute som passer til en person i rommet.</p>
 						</header>
 
-						<table class="print-board-table" aria-label={`Printable bingo board ${index + 1}`}>
+						<table
+							class="print-board-table"
+							aria-label={`Utskriftsvennlig bingobrett ${index + 1}`}
+						>
 							<tbody>
 								{#each boardRows(board.cells) as row, rowIndex (`${board.id}-row-${rowIndex}`)}
 									<tr>
@@ -176,8 +183,8 @@ Never misses a birthday`;
 			</div>
 		{:else}
 			<div class="empty-state no-print">
-				<p class="empty-title">No boards yet</p>
-				<p>Paste statements, choose how many boards you want, and generate your printable set.</p>
+				<p class="empty-title">Ingen brett ennå</p>
+				<p>Lim inn påstander, velg hvor mange brett du vil ha, og lag et utskriftsklart sett.</p>
 			</div>
 		{/if}
 	</section>
