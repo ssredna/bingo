@@ -42,10 +42,6 @@ Glemmer aldri en bursdag`;
 				: `Du har ${statementCount} unike påstander, så noen ruter gjentas for å fylle ${CELLS_PER_BOARD} plasser.`
 	);
 
-	function boardRows(cells: string[]) {
-		return Array.from({ length: 5 }, (_, rowIndex) => cells.slice(rowIndex * 5, rowIndex * 5 + 5));
-	}
-
 	function handleGenerate() {
 		if (!canGenerate) {
 			return;
@@ -164,20 +160,17 @@ Glemmer aldri en bursdag`;
 							<p class="board-note">Kryss av hver rute som passer til en person i rommet.</p>
 						</header>
 
-						<table
-							class="print-board-table"
+						<div
+							class="print-board-grid"
+							role="grid"
 							aria-label={`Utskriftsvennlig bingobrett ${index + 1}`}
 						>
-							<tbody>
-								{#each boardRows(board.cells) as row, rowIndex (`${board.id}-row-${rowIndex}`)}
-									<tr>
-										{#each row as cell, cellIndex (`${board.id}-${rowIndex}-${cellIndex}`)}
-											<td>{cell}</td>
-										{/each}
-									</tr>
-								{/each}
-							</tbody>
-						</table>
+							{#each board.cells as cell, cellIndex (`${board.id}-${cellIndex}`)}
+								<div class="print-board-cell" role="gridcell">
+									<span>{cell}</span>
+								</div>
+							{/each}
+						</div>
 					</article>
 				{/each}
 			</div>
@@ -508,23 +501,36 @@ Glemmer aldri en bursdag`;
 			margin-bottom: 6mm;
 		}
 
-		.print-board-table {
+		.print-board-grid {
 			width: 100%;
-			height: calc(273mm - 26mm);
-			table-layout: fixed;
-			border-collapse: collapse;
+			display: grid;
+			grid-template-columns: repeat(5, minmax(0, 1fr));
 		}
 
-		.print-board-table td {
-			width: 20%;
-			height: 20%;
-			border: 1px solid #3c3027;
+		.print-board-cell {
+			aspect-ratio: 1;
 			background: white;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			padding: 3mm;
+			text-align: center;
+			border-right: 1px solid #3c3027;
+			border-bottom: 1px solid #3c3027;
+			box-sizing: border-box;
+		}
+
+		.print-board-cell:nth-child(5n + 1) {
+			border-left: 1px solid #3c3027;
+		}
+
+		.print-board-cell:nth-child(-n + 5) {
+			border-top: 1px solid #3c3027;
+		}
+
+		.print-board-cell span {
 			font-size: 12pt;
 			font-family: 'IBM Plex Sans', 'Helvetica Neue', sans-serif;
-			text-align: center;
-			vertical-align: middle;
-			padding: 3mm;
 			line-height: 1.2;
 		}
 	}
